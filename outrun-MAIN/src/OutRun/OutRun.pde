@@ -1,0 +1,79 @@
+//Dennis Tokhtuev
+ArrayList<Obstacle>obstacles = new ArrayList<Obstacle>();
+Timer obsTimer;
+Player p1;
+Player p2;
+
+char screen = 's';
+
+float x, y;
+float speed = 4;
+boolean wPressed, aPressed, sPressed, dPressed;
+void setup() {
+  size(800, 800, P3D);
+  p1 = new Player();
+  p2 = new Player();
+
+  x = width/2;
+  y = height/2;
+  obsTimer = new Timer(5000);
+  obsTimer.start();
+}
+
+
+void draw() {
+  background(#A3B18A);
+  if (obsTimer.isFinished()) {
+    obstacles.add(new Obstacle(int(random(1, 750)), int(random(1, 750))));
+    obsTimer.start();
+  }
+  for (Obstacle o : obstacles) {
+  o.display();
+}
+ 
+
+
+  p1.display();
+  p2.display();
+}
+
+//void createObstacle() {
+//  Obstacle.clear();
+
+//  for (int i = 0; i < 10; i++) {
+//    Obstacle.add(new Obstacle(random(20, width - 20),
+//      random(60, height - 20)));
+//  }
+//}
+
+//void displayObstacle() {
+//  for (Obstacle O : Obstacle) {
+//    O.display();
+//  }
+//}
+
+
+
+
+void keyPressed() {
+  if (key == 'w') {
+    p1.move('w');
+  } else if (key == 's') {
+    p1.move('s');
+  } else if (key == 'a') {
+    p1.move('a');
+  } else if (key == 'd') {
+    p1.move('d');
+  }
+
+
+  if (key == 'i') {
+    p2.move('i');
+  } else if (key == 'k') {
+    p2.move('k');
+  } else if (key == 'j') {
+    p2.move('j');
+  } else if (key == 'l') {
+    p2.move('l');
+  }
+}
