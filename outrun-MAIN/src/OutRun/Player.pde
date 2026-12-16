@@ -1,4 +1,4 @@
-// Emery Carter
+
 
 class Player {
   // Member Variable
