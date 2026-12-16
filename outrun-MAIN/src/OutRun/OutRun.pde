@@ -37,11 +37,12 @@ text("SaRt", 300,450);
     for (Obstacle o : obstacles) {
     o.display();
   }
-}
+
 
 
   p1.display();
   p2.display();
+}
 }
 
 //void createObstacle() {
