@@ -1,5 +1,5 @@
 //Dennis Tokhtuev
-ArrayList<Obstacle>obstacles = new ArrayList<Obstacle>();
+public ArrayList<Obstacle>obstacles = new ArrayList<Obstacle>();
 Timer obsTimer;
 Player p1;
 Player p2;
@@ -42,6 +42,7 @@ text("SaRt", 300,450);
 
   p1.display();
   p2.display();
+  hitDetection();
 }
 }
 
@@ -63,17 +64,18 @@ text("SaRt", 300,450);
 
 void hitDetection()
 {
-for(int i =0; i < obstacles.size; i++)
+for(int i =0; i < obstacles.size(); i++)
 {
-obstacle = obstacles.get(i);
+Obstacle obstacle = obstacles.get(i);
   if((p1.x - obstacle.x) < 10 && (p1.y - obstacle.y) <10)
 {
 println("collisiion");
+p1.c1 =color(#BCA1A1);
 }
 }
-for(int i =0; i < obstacles.size; i++)
+for(int i =0; i < obstacles.size(); i++)
 {
-obstacle = obstacles.get(i);
+Obstacle obstacle = obstacles.get(i);
   if((p2.x - obstacle.x) < 10 && (p2.y - obstacle.y) <10)
 {
 println("collisiion");
