@@ -1,4 +1,4 @@
-// Nidhi Nambudripad
+
 
 class Obstacle {
   // Member Variable
