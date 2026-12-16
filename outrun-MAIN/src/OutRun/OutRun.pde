@@ -25,7 +25,7 @@ void setup() {
 void draw() {
 if(!start)
 {
- background(#B3B18A);
+ background(111123);
 text("SaRt", 300,450);
 }else
 {
