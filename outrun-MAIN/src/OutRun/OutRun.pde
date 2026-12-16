@@ -79,6 +79,10 @@ obstacle = obstacles.get(i);
 println("collisiion");
 }
 }
+if((p2.x - p1.x) < 10 && (p2.y - p1.y) <10)
+{
+println("collisiion");
+}
 }
 
 void keyPressed() {
