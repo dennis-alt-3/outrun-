@@ -9,6 +9,7 @@ char screen = 's';
 float x, y;
 float speed = 4;
 boolean wPressed, aPressed, sPressed, dPressed;
+boolean start = false;
 void setup() {
   size(800, 800, P3D);
   p1 = new Player();
@@ -22,15 +23,21 @@ void setup() {
 
 
 void draw() {
-  background(#A3B18A);
-  if (obsTimer.isFinished()) {
-    obstacles.add(new Obstacle(int(random(1, 750)), int(random(1, 750))));
-    obsTimer.start();
+if(!start)
+{
+ background(#B3B18A);
+text("SaRt", 300,450);
+}else
+{
+    background(#A3B18A);
+    if (obsTimer.isFinished()) {
+      obstacles.add(new Obstacle(int(random(1, 750)), int(random(1, 750))));
+      obsTimer.start();
+    }
+    for (Obstacle o : obstacles) {
+    o.display();
   }
-  for (Obstacle o : obstacles) {
-  o.display();
 }
- 
 
 
   p1.display();
@@ -56,6 +63,11 @@ void draw() {
 
 
 void keyPressed() {
+if(!start)
+{
+start = true;
+}else
+{
   if (key == 'w') {
     p1.move('w');
   } else if (key == 's') {
@@ -76,4 +88,5 @@ void keyPressed() {
   } else if (key == 'l') {
     p2.move('l');
   }
+}
 }
