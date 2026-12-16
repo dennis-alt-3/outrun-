@@ -64,10 +64,10 @@ text("SaRt", 300,450);
 
 void hitDetection()
 {
-forabs(int i =0; i < obstacles.size(); i++)
+for (int i =0; i < obstacles.size(); i++)
 {
 Obstacle obstacle = obstacles.get(i);
-  if((abs(p1.x - obstacle.x)) < 10 && (p1.y - obstacle.y) <10)
+  if((p1.x - obstacle.x) < 10 && (p1.y - obstacle.y) <10)
 {
 println("collisiion");
 p1.c1 =color(#BCA1A1);
@@ -76,9 +76,10 @@ p1.c1 =color(#BCA1A1);
 for(int i =0; i < obstacles.size(); i++)
 {
 Obstacle obstacle = obstacles.get(i);
-  if((abs(p2.x - obstacle.x)) < 10 && (p2.y - obstacle.y) <10)
+  if((p2.x - obstacle.x) < 10 && (p2.y - obstacle.y) <10)
 {
 println("collisiion");
+p2.c1 =color(#BCA1A1);
 }
 }
 if((p2.x - p1.x) < 10 && (p2.y - p1.y) <10)
