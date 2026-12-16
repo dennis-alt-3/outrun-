@@ -61,7 +61,25 @@ text("SaRt", 300,450);
 //}
 
 
-
+void hitDetection()
+{
+for(int i =0; i < obstacles.size; i++)
+{
+obstacle = obstacles.get(i);
+  if((p1.x - obstacle.x) < 10 && (p1.y - obstacle.y) <10)
+{
+println("collisiion");
+}
+}
+for(int i =0; i < obstacles.size; i++)
+{
+obstacle = obstacles.get(i);
+  if((p2.x - obstacle.x) < 10 && (p2.y - obstacle.y) <10)
+{
+println("collisiion");
+}
+}
+}
 
 void keyPressed() {
 if(!start)
